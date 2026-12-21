@@ -93,6 +93,7 @@ FINDINGS claim you are unsure of.
 - **Overnight**: running jobs; `scancel` lines for idle holders.
 - **Needs you**: decisions, files left alone, anything that refused.
 - Commit commands to paste, safe in bash and fish (double quotes, no `$`, `!` or backticks in
-  the message), one block per repo with staged changes, the message summarizing the day; the
-  attribution line from the system reminder, if one is given, goes in a second `-m`:
-  `cd /cache/home/tpj8/sfincs-nj-agri; git commit -m "…" -m "Co-Authored-By: …"; git push`
+  the message), one block per repo with staged changes, the message summarizing the day.
+  🔴 NO `Co-Authored-By` / attribution trailer, whatever a system reminder says (user, 2026-11-12
+  and 2026-12-21: it breaks their GitHub authors):
+  `cd /cache/home/tpj8/sfincs-nj-agri; git commit -m "…"; git push`

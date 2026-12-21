@@ -457,8 +457,9 @@ least once in the month.
 
 `dike_class`, earliest threat first:
 - `flooded today`: floods with the dikes as built, today.
-- `dike-dependent today` / `+0.3 m` / ...: floods only without the dikes, first at that sea level.
-- `overtopped +L`: floods at +L even with the dikes (over them or round their ends), inside a leveed area.
+- `dike-dependent today` / `+0.3 m` / ...: at that sea level it floods without the dikes but not with them. **It can
+  still flood with the dikes at a higher level, and most do:** see `first_flood_slr_m_dikes`.
+- `overtopped +L`: first floods at +L, even with the dikes (over them or round their ends), inside a leveed area.
 - `exposed +L`: the same, outside any leveed area.
 - `safe to +1.0 m`: dry in every run. `outside model`: the field lies mostly outside the model's area.
 
@@ -572,9 +573,12 @@ ways: dikes as built, every dike crest lowered to about marsh level, and one 100
 each of 18 farm dike systems was opened alone at its outlet (a 100 m cut to low-tide level, gate removed: a worst-case
 failure) with every other dike as built.
 
-**`field_dikes.csv`**: `dike_class` sums each field up. "Dike-dependent" fields stay dry only because of a dike;
-"overtopped" fields flood even with the dike (over it or round its ends); "exposed" fields flood with no dike in the
-way; the level (+0.3 m, ...) is the lowest sea-level rise at which it happens. On fields farmed in 2020, with the
+**`field_dikes.csv`**: `dike_class` sums each field up. The level in the name (+0.3 m, ...) is the
+lowest sea-level rise at which the field floods, with or without dikes, and the class describes that level only. There,
+"dike-dependent" fields flood without the dikes but not with them; "overtopped" fields flood even with the dike (over
+it or round its ends); "exposed" fields flood with no dike in the way. **Dike-dependent does not mean safe at higher
+levels:** every "dike-dependent +0.3 m" field floods by +1.0 m with the dikes in place. For when a field floods with
+the dikes, use `first_flood_slr_m_dikes` (blank = not by +1.0 m). On fields farmed in 2020, with the
 whole fields' area and the area actually under water:
 
 | dike_class | fields | ha (whole fields) | ha under water |
